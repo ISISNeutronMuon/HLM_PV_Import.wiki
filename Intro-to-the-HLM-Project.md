@@ -1,4 +1,3 @@
-## Intro to the HLM Project
 1. [Background](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki/_new#background)
 2. [How the existing system works](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki/_new#how-the-existing-system-works)
 3. [How we are using the system](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki/_new#how-we-are-using-the-system)
