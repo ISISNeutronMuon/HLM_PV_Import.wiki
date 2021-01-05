@@ -6,7 +6,7 @@
 The purpose of the service is to enable efficient monitoring of Helium consumption by populating the [HLM Database](https://github.com/SampleEnvironment/He-Management/wiki#helium-level-monitoring-database) with new object [measurements](https://github.com/SampleEnvironment/He-Management/wiki#measurements) using the PV data provided by the [Helium Recovery PLC](https://github.com/ISISComputingGroup/ibex_developers_manual/wiki/Helium-Recovery-PLC).
 This repository contains both the HLM PV Import Service and its Service Manager.
 
-<br /><br />
+<br />
 
 # PV Import Service
 The service uses [caproto](https://nsls-ii.github.io/caproto/) for Channel Access ("EPICS") to read and store the data of specified PVs, whose values are then added to the HLM Database as Measurements for objects. For example, an object ""
