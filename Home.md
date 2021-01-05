@@ -13,7 +13,8 @@ The service uses [caproto](https://nsls-ii.github.io/caproto/) for Channel Acces
 2. **PV Monitors** (Channel Access) - sets up the PV monitors, handles PV data, updates, stale PV checks etc.
 3. **PV Import** (Main Loop) - adds measurements to the HLM DB, initializes tasks & handles update intervals and more
 
-![Service Diagram](https://user-images.githubusercontent.com/69153228/103554036-35dac700-4ea6-11eb-9642-8146c012a357.PNG)
+<img alt="Service Diagram" src="https://user-images.githubusercontent.com/69153228/103554036-35dac700-4ea6-11eb-9642-8146c012a357.PNG" width="850">
+
 
 On service start, the settings EPICS CA Address List will be set, and an UserConfig object will be created. 
 After validating the provided configuration, it will fetch the entries (object IDs, measurement PVs, logging periods) and store them as attributes.
@@ -31,5 +32,8 @@ Lastly, a PV Import object will be created with references to the UserConfig and
 
 ## Service Manager
 Although the PV Import service can be managed manually (see above), the HLM Service Manager offers a GUI that makes it easier to set-up, configure, validate and run the service.
+
+<img alt="hlm_manager_main_window" src="https://user-images.githubusercontent.com/69153228/103653070-e525a580-4f5b-11eb-9768-423f1c4dfeb2.png" width="850">
+
 
 
