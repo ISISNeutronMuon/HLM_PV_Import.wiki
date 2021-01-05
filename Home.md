@@ -79,8 +79,8 @@ If the selected object already has a PV configuration in `pv_config.json`, a mes
 
 If any field is invalid, an error message will inform the user and highlight the respective field(s).
 
-<img alt="hlm_manager_config_entry" src="https://user-images.githubusercontent.com/69153228/103662234-9aaa2600-4f67-11eb-9194-44eb0443f1e2.png" width="500">
+<img alt="hlm_manager_config_entry" src="https://user-images.githubusercontent.com/69153228/103662234-9aaa2600-4f67-11eb-9194-44eb0443f1e2.png" width="720">
 
-<img alt="hlm_manager_config_entry_2" src="https://user-images.githubusercontent.com/69153228/103664904-b06d1a80-4f6a-11eb-817b-64995cc07472.png" width="500">
+<img alt="hlm_manager_config_entry_2" src="https://user-images.githubusercontent.com/69153228/103664904-b06d1a80-4f6a-11eb-817b-64995cc07472.png" width="720">
 
 ### Settings
