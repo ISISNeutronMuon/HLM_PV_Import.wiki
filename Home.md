@@ -71,7 +71,7 @@ If the name of a new object is entered, the type & comment (optional) fields wil
 
 The value of the measurements update interval spinbox represents the minutes between each new measurement that will be added to the object; the default time between updates is 60 minutes.
 
-In Measurements and PVs, the names of up to 5 PVs can be entered. Depending on the class of the selected object, each measurement can have different meanings in the HLM database, which will be displayed next to each field (see example 2). 
+In Measurements and PVs, the names of up to 5 PVs can be entered. Depending on the class of the selected object, each measurement can have different meanings in the HLM database, which will be displayed next to each field. 
 
 The Check Measurement PVs will start a connection test for all entered PV names, displaying the results for each PV. An automatic check will start upon clicking "Save"; this can be enabled or disabled in manager general settings.
 
@@ -79,8 +79,6 @@ If the selected object already has a PV configuration in `pv_config.json`, a mes
 
 If any field is invalid, an error message will inform the user and highlight the respective field(s).
 
-<img alt="hlm_manager_config_entry" src="https://user-images.githubusercontent.com/69153228/103662234-9aaa2600-4f67-11eb-9194-44eb0443f1e2.png" width="720">
-
-<img alt="hlm_manager_config_entry_2" src="https://user-images.githubusercontent.com/69153228/103664904-b06d1a80-4f6a-11eb-817b-64995cc07472.png" width="720">
+<img alt="hlm_manager_config_entry" src="https://user-images.githubusercontent.com/69153228/103664904-b06d1a80-4f6a-11eb-817b-64995cc07472.png" width="720">
 
 ### Settings
