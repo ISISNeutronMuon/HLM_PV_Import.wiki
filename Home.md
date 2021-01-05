@@ -27,5 +27,9 @@ Lastly, a PV Import object will be created with references to the UserConfig and
 * **Logger** - Custom logging for DB insertions, errors, stale PV warnings and more.
 * **Settings** - Service settings, paths, table/key names and other constants, all in one place.
 
+**Note**: The PV Import service does not require the service manager - it can be set-up manually by directly editing the files, adding the objects and run via terminal commands. The service's only dependencies are its `settings.ini` and `pv_config.json`.
+
 ## Service Manager
+Although the PV Import service can be managed manually (see above), the HLM Service Manager offers a GUI that makes it easier to set-up, configure, validate and run the service.
+
 
