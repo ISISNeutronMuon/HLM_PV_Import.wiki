@@ -44,8 +44,46 @@ Although the PV Import service can be managed manually (see above), the HLM Serv
 * Easily set up the [HLM Database](https://github.com/SampleEnvironment/He-Management/wiki#helium-level-monitoring-database) connection
 * Configuring the general settings of the PV Import service, such as EPICS Channel Access address list, PV settings etc.
 
+Note: The manager should be run with administrator rights to ensure all features are available.
+
+### Main Window
+The main window is divided into three sections, from top to bottom:
+1. Service Status, control & details
+2. Object/PV Configuration table
+3. Service Log output
+
+The service status panel is updated with the current status and details of the service every few seconds. The user can start, stop or restart the service. The database connection status  **for the manager** is also displayed, and the connection can be refreshed.
+
+The PV configuration table displays the contents of `pv_config.json` as a table. The buttons on the left of the table allows one to add or edit a configuration for an object, or delete existing entries. Utility buttons allow the user to expand/shrink the table, apply filters to the table and refresh the contents (they should be automatically refreshed, unless the file is changed manually while the manager is running).
+The Add/Edit buttons will open the [Configuration Entry dialog](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki/Home/_edit#configuration-entry).
+
+The service log panel displays the real time contents of the HLM PV Import, together with some utility widgets.
 
 <img alt="hlm_manager_main_window" src="https://user-images.githubusercontent.com/69153228/103653070-e525a580-4f5b-11eb-9768-423f1c4dfeb2.png" width="720">
 
+</br>
+</br>
 
+### Configuration Entry
 
+Through the Object PV Configuration Entry dialog, the user can add, edit or delete a PV configuration entry, as well as create new objects to the database. If the newly created object is a vessel, cryostat or gas counter, a Software Level Device will be created as well as the relation between the two.
+
+In the object name field, an existing object can be selected, or the name of a new object can be entered.
+If the object exists, the type, comment and object details panel (name, id, class, function, SLD name & ID) will be autocompleted from the database.
+If the name of a new object is entered, the type & comment (optional) fields will be enabled for editing.
+
+The value of the measurements update interval spinbox represents the minutes between each new measurement that will be added to the object; the default time between updates is 60 minutes.
+
+In Measurements and PVs, the names of up to 5 PVs can be entered. Depending on the class of the selected object, each measurement can have different meanings in the HLM database, which will be displayed next to each field (see example 2). 
+
+The Check Measurement PVs will start a connection test for all entered PV names, displaying the results for each PV. An automatic check will start upon clicking "Save"; this can be enabled or disabled in manager general settings.
+
+If the selected object already has a PV configuration in `pv_config.json`, a message will inform the user of that, and a "Load" button will appear, which upon clicking will fill the fields with the PV names from the config entry. An option to enable/disable existing config auto-load is available in manager general settings.
+
+If any field is invalid, an error message will inform the user and highlight the respective field(s).
+
+<img alt="hlm_manager_config_entry" src="https://user-images.githubusercontent.com/69153228/103662234-9aaa2600-4f67-11eb-9194-44eb0443f1e2.png" width="500">
+
+<img alt="hlm_manager_config_entry_2" src="https://user-images.githubusercontent.com/69153228/103664904-b06d1a80-4f6a-11eb-817b-64995cc07472.png" width="525">
+
+### Settings
