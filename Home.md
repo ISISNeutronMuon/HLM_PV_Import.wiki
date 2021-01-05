@@ -32,6 +32,9 @@ Lastly, a PV Import object will be created with references to the UserConfig and
 
 **Note**: The PV Import service does not require the service manager - it can be set-up manually by directly editing the files and WinReg, adding the objects and run via terminal commands. The service's only dependencies are its `settings.ini`, `pv_config.json` and the He DB user & pass as service parameters in the Windows Registry.
 
+<br />
+
+
 # Service Manager
 Although the PV Import service can be managed manually (see above), the HLM Service Manager offers a GUI that makes it easier to set-up, configure, validate and run the service. It can also be used to create new objects to add configurations to, and handle any [SLD requirements](https://github.com/SampleEnvironment/He-Management/wiki#software-level-devicesilm-modules).
 
