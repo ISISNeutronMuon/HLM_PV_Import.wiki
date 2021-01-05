@@ -2,13 +2,15 @@
 2. [PV Import Service](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki/Home/_edit#pv-import-service)
 3. [Service Manager](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki/Home/_edit#service-manager)
 
-# Overview
+## Overview
 The purpose of the service is to enable efficient monitoring of Helium consumption by populating the [HLM Database](https://github.com/SampleEnvironment/He-Management/wiki#helium-level-monitoring-database) with new object [measurements](https://github.com/SampleEnvironment/He-Management/wiki#measurements) using the PV data provided by the [Helium Recovery PLC](https://github.com/ISISComputingGroup/ibex_developers_manual/wiki/Helium-Recovery-PLC).
 This repository contains both the HLM PV Import Service and its Service Manager.
 
+<br /><br />
+
 # PV Import Service
 The service uses [caproto](https://nsls-ii.github.io/caproto/) for Channel Access ("EPICS") to read and store the data of specified PVs, whose values are then added to the HLM Database as Measurements for objects. For example, an object ""
-### The service consists of three "main" classes:
+### The service primarily consists of three objects:
 1. **User Config** (PV configuration) - reads & validates the Record/Meas. PVs user config., stores & prepares records & PV names list
 2. **PV Monitors** (Channel Access) - sets up the PV monitors, handles PV data, updates, stale PV checks etc.
 3. **PV Import** (Main Loop) - adds measurements to the HLM DB, initializes tasks & handles update intervals and more
@@ -46,7 +48,7 @@ Although the PV Import service can be managed manually (see above), the HLM Serv
 
 Note: The manager should be run with administrator rights to ensure all features are available.
 
-### Main Window
+## Main Window
 The main window is divided into three sections, from top to bottom:
 1. Service Status, control & details
 2. Object/PV Configuration table
@@ -61,7 +63,10 @@ The service log panel displays the real time contents of the HLM PV Import, toge
 
 <img alt="hlm_manager_main_window" src="https://user-images.githubusercontent.com/69153228/103653070-e525a580-4f5b-11eb-9768-423f1c4dfeb2.png" width="720">
 
-### Configuration Entry
+<br /><br /><br />
+
+
+## Configuration Entry
 
 Through the Object PV Configuration Entry dialog, the user can add, edit or delete a PV configuration entry, as well as create new objects to the database. If the newly created object is a vessel, cryostat or gas counter, a Software Level Device will be created as well as the relation between the two.
 
@@ -81,4 +86,24 @@ If any field is invalid, an error message will inform the user and highlight the
 
 <img alt="hlm_manager_config_entry" src="https://user-images.githubusercontent.com/69153228/103664904-b06d1a80-4f6a-11eb-817b-64995cc07472.png" width="720">
 
-### Settings
+<br /><br /><br />
+
+## Settings
+
+#### Service Directory Path
+When first starting the manager, a dialog will ask for the service directory path. Once provided, the manager will look for the service settings and PV config, and if not found, create them from the templates. The directory path can be changed at any time from `Settings -> Service Directory`.
+
+#### DB Connection
+The database connection can be configured through `Settings -> DB Connection`. The host, database name, user & password can be changed. The host and database will be saved in the service `settings.ini`, while the host & password will be saved as parameters of the service in the Windows Registry.
+In order for the manager to connect to the database, the set service directory must be correct and contain `settings.ini`.
+
+#### Channel Access
+The EPICS CA address list and other PV settings can be configured through `Settings -> Channel Access`. The address list and PV settings are saved in the service `settings.ini`. 
+
+#### General Settings
+The manager can be configured through `Settings -> General Settings`. Settings include PV auto-check on config Save, auto-load existing config entries, default update interval value, etc.
+
+## Manager Data
+The manager data directory can be opened through `View -> Manager Data Dir.`
+It contains the logs and settings of the manager. They can differ depending on the user, as the directory is stored in AppData.
+
