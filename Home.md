@@ -61,9 +61,6 @@ The service log panel displays the real time contents of the HLM PV Import, toge
 
 <img alt="hlm_manager_main_window" src="https://user-images.githubusercontent.com/69153228/103653070-e525a580-4f5b-11eb-9768-423f1c4dfeb2.png" width="720">
 
-</br>
-</br>
-
 ### Configuration Entry
 
 Through the Object PV Configuration Entry dialog, the user can add, edit or delete a PV configuration entry, as well as create new objects to the database. If the newly created object is a vessel, cryostat or gas counter, a Software Level Device will be created as well as the relation between the two.
@@ -84,6 +81,6 @@ If any field is invalid, an error message will inform the user and highlight the
 
 <img alt="hlm_manager_config_entry" src="https://user-images.githubusercontent.com/69153228/103662234-9aaa2600-4f67-11eb-9194-44eb0443f1e2.png" width="500">
 
-<img alt="hlm_manager_config_entry_2" src="https://user-images.githubusercontent.com/69153228/103664904-b06d1a80-4f6a-11eb-817b-64995cc07472.png" width="525">
+<img alt="hlm_manager_config_entry_2" src="https://user-images.githubusercontent.com/69153228/103664904-b06d1a80-4f6a-11eb-817b-64995cc07472.png" width="500">
 
 ### Settings
