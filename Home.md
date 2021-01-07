@@ -10,7 +10,7 @@ This repository contains both the HLM PV Import Service and its Service Manager.
 
 # PV Import Service
 The service uses [caproto](https://nsls-ii.github.io/caproto/) for Channel Access ("EPICS") to read and store the data of specified PVs, whose values are then [added as measurements](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#how-pvs-are-added-to-the-database-as-measurements) for objects to the HLM Database.
-### The service primarily consists of three objects:
+### The service primarily consists of:
 1. **User Config** (PV configuration) - reads & validates the Record/Meas. PVs user config., stores & prepares records & PV names list
 2. **PV Monitors** (Channel Access) - sets up the PV monitors, handles PV data, updates, stale PV checks etc.
 3. **PV Import** (Main Loop) - adds measurements to the HLM DB, initializes tasks & handles update intervals and more
