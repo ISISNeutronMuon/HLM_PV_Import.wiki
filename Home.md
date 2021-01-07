@@ -6,7 +6,7 @@
 3. [Service Manager](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#service-manager)
     1. [Features](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#features-include)
     2. [Main Window](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#main-window)
-    3. [Configuration Entry](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#configuration-entry)
+    3. [Configuring PVs](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#configuration-entry)
     4. [Settings](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#settings)
     5. [Manager Data](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#manager-data)
 
