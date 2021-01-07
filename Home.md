@@ -77,21 +77,54 @@ The number of PVs and their position (measurement no.) can vary depending on the
 Note: In the HLM database, each object has a type, each type has a class, and each class has a function (e.g. `HeliumVessel default` and `NitrogenVessel default` are types of class `Vessel`, which is of function `storage`). The service & manager mostly only care about the class, as that is what defines what each measurement no. (from 1 to 5) means.
 
 For example, `Object ID 92` is `MCP1 DLS Main Helium` of `Type ID 6`.
+<br />
 
-<img alt="gam_object_example" src="https://user-images.githubusercontent.com/69153228/103889058-afa8c580-50dd-11eb-9a57-de8bca347efc.PNG" width="720">
+<img alt="gam_object_example" src="https://user-images.githubusercontent.com/69153228/103889058-afa8c580-50dd-11eb-9a57-de8bca347efc.PNG" width="1080">
+
+<br /><br />
 
 Object `Type with ID 6` is `Pressure sensor default`, and it belongs to `Class ID 6`.
-<img alt="gam_objecttype_example" src="https://user-images.githubusercontent.com/69153228/103889063-b2a3b600-50dd-11eb-961a-9f3383b6ef2f.PNG" width="720">
+<br />
+
+<img alt="gam_objecttype_example" src="https://user-images.githubusercontent.com/69153228/103889063-b2a3b600-50dd-11eb-961a-9f3383b6ef2f.PNG" width="1080">
+
+<br /><br />
 
 `Class with ID 6` is `Pressure sensor`. The important part here is the measurement types (`OC_MEASURETYPE1`, `OC_MEASURETYPE2`, ..., `OC_MEASURETYPE5`). For the class `Pressure sensor`, only one measurement no. is filled: `OC_MEASURETYPE1` = `Pressure (mbar)`. This means that objects of this class should only be assigned one PV, in measurement 1, whose value is the pressure in millibars of the object.
 
-Note: If PVs are being assigned to measurements with no type (`NULL`), they will still be added to the database but the HZB Helium Management app may not take it into consideration or display it properly.
+<img alt="gam_objectclass_example" src="https://user-images.githubusercontent.com/69153228/103889853-ffd45780-50de-11eb-895b-8a6e3f618781.PNG" width="1080">
 
-<img alt="gam_objectclass_example" src="https://user-images.githubusercontent.com/69153228/103889853-ffd45780-50de-11eb-895b-8a6e3f618781.PNG" width="720">
+**Note**: If PVs are being assigned to measurements with no type (`NULL`), they will still be added to the database but the HZB Helium Management app may not take it into consideration or display it properly.
 
+<br /><br />
 
-
+The service will read the values of all PVs from the `pv_config.json`, set a monitor on them and update the `pv_data` dictionary on each PV value change. When it is time for an object to be updated (`logging period`, in minutes), a new measurement record will be created for the object.
 <br />
+
+<img alt="gam_measurement_example_1" src="https://user-images.githubusercontent.com/69153228/103891220-5d69a380-50e1-11eb-91ce-44a73a7c60cd.PNG" width="1080">
+<img alt="gam_measurement_example_2" src="https://user-images.githubusercontent.com/69153228/103891223-5fcbfd80-50e1-11eb-93fa-cde04d0fdd8d.PNG" width="1080">
+
+Each measurement record has the ID of the object is it for, the dates when the measurement was taken and received by the server (for HLM PV Import, this is the same), a comment which displays the object name, type and class for easier readability, and the PV values in their respective measurement no./position.
+
+<br /><br />
+
+### Software Level Devices
+While most objects can receive measurements "directly", objects of classes **Vessel**, **Cryostat** and **Gas counter** require a "middle-man" object of type **Software Level Device** (ID 18) of class **Helium level module** (ID 17). This is required by the HZB HM app.
+
+The HLM Service Manager takes care of this by creating the SLD object and the relation between the SLD object and the object itself.
+
+For example, next to object with `ID 109` (INES & TOSCA Gas Counter) is `ID 110` (SLD "INES & TOSCA Gas Counter"). 
+
+<img alt="gam_db_sld_example" src="https://user-images.githubusercontent.com/69153228/103892565-b5090e80-50e3-11eb-8c94-30af888df814.png" width="720">
+
+Then, in the object relations table, relation with `ID 34423` has the object itself (`109`) and the SLD object (`110`) being assigned to it.
+
+<img alt="gam_objectrelation_example" src="https://user-images.githubusercontent.com/69153228/103892673-dcf87200-50e3-11eb-81cf-cbf17b45c17d.PNG" width="720">
+
+Each time the service the service begins to update an object, it will first check the relations table for an SLD. If the object does have an SLD, the SLD object will receive the measurement in the object's stead. If the object does not have an SLD, it will receive the measurement directly.
+
+
+<br /><br />
 
 **Note**: The PV Import service does not require the service manager - it can be set-up manually by directly editing the files and WinReg, adding the objects and run via terminal commands. The service's only dependencies are its `settings.ini`, `pv_config.json` and the He DB user & pass as service parameters in the Windows Registry.
 
