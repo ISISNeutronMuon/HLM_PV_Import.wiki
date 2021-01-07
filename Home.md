@@ -30,7 +30,9 @@ Lastly, a PV Import object will be created with references to the UserConfig and
 * **Logger** - Custom logging for DB insertions, errors, stale PV warnings and more.
 * **Settings** - Service settings, paths, table/key names and other constants, all in one place.
 
-### How PVs are added to the database as measurements
+<br /><br />
+
+## How PVs are added to the database as measurements
 Firstly, in the `pv_config.json` file, in each entry up to 5 PVs assigned to an object. For example:
 ```
 {
@@ -117,16 +119,19 @@ For example, next to object with `ID 109` (INES & TOSCA Gas Counter) is `ID 110`
 
 <img alt="gam_db_sld_example" src="https://user-images.githubusercontent.com/69153228/103892565-b5090e80-50e3-11eb-8c94-30af888df814.png" width="720">
 
+<br /><br  />
 Then, in the object relations table, relation with `ID 34423` has the object itself (`109`) and the SLD object (`110`) being assigned to it.
 
 <img alt="gam_objectrelation_example" src="https://user-images.githubusercontent.com/69153228/103892673-dcf87200-50e3-11eb-81cf-cbf17b45c17d.PNG" width="720">
 
-Each time the service the service begins to update an object, it will first check the relations table for an SLD. If the object does have an SLD, the SLD object will receive the measurement in the object's stead. If the object does not have an SLD, it will receive the measurement directly.
+<br /><br />
+
+Each time the service the service begins to update an object, it will first check the relations table for an SLD. If the object does have an SLD, **the SLD object will receive the measurement in the object's stead**. If the object does not have an SLD, it will **receive the measurement directly**.
 
 
 <br /><br />
-
-**Note**: The PV Import service does not require the service manager - it can be set-up manually by directly editing the files and WinReg, adding the objects and run via terminal commands. The service's only dependencies are its `settings.ini`, `pv_config.json` and the He DB user & pass as service parameters in the Windows Registry.
+### Note
+The PV Import service does not require the service manager - it can be set-up manually by directly editing the files and WinReg, adding the objects and run via terminal commands. The service's only dependencies are its `settings.ini`, `pv_config.json` and the He DB user & pass as service parameters in the Windows Registry.
 
 <br />
 
