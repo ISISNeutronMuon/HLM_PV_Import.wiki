@@ -1,6 +1,6 @@
-1. [Background](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki/_new#background)
-2. [How the existing system works](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki/_new#how-the-existing-system-works)
-3. [How we are using the system](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki/_new#how-we-are-using-the-system)
+1. [Background](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki/Intro-to-the-HLM-Project#background)
+2. [How the existing system works](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki/Intro-to-the-HLM-Project#how-the-existing-system-works)
+3. [How we are using the system](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki/Intro-to-the-HLM-Project#how-we-are-using-the-system)
 
 ## Background
 * Collaboration between HZB, ILL and ISIS, within the ISSE umbrella, with a potential view to commercialising it, has been expanded to include ESS as part of LENS
