@@ -9,7 +9,7 @@ This repository contains both the HLM PV Import Service and its Service Manager.
 <br />
 
 # PV Import Service
-The service uses [caproto](https://nsls-ii.github.io/caproto/) for Channel Access ("EPICS") to read and store the data of specified PVs, whose values are then added to the HLM Database as Measurements for objects. For example, an object ""
+The service uses [caproto](https://nsls-ii.github.io/caproto/) for Channel Access ("EPICS") to read and store the data of specified PVs, whose values are then added to the HLM Database as Measurements for objects. For example, an object `Coldbox Temp T108` of class `Thermometer` has a measurement t
 ### The service primarily consists of three objects:
 1. **User Config** (PV configuration) - reads & validates the Record/Meas. PVs user config., stores & prepares records & PV names list
 2. **PV Monitors** (Channel Access) - sets up the PV monitors, handles PV data, updates, stale PV checks etc.
@@ -29,6 +29,69 @@ Lastly, a PV Import object will be created with references to the UserConfig and
 * **Utilities** - Various utility functions (e.g. get full PV name, get PV name without prefix/domain).
 * **Logger** - Custom logging for DB insertions, errors, stale PV warnings and more.
 * **Settings** - Service settings, paths, table/key names and other constants, all in one place.
+
+### How PVs are added to the database as measurements
+Firstly, in the `pv_config.json` file, in each entry up to 5 PVs assigned to an object. For example:
+```
+{
+    "records": [
+        {
+            "object_id": 158,
+            "logging_period": 60,
+            "measurements": {
+                "1": "PURIFIER:LEVEL",
+                "2": "PURIFIER:TT102:TEMP",
+                "3": "PURIFIER:TT104:TEMP",
+                "4": null,
+                "5": null
+            }
+        },
+        {
+            "object_id": 92,
+            "logging_period": 60,
+            "measurements": {
+                "1": "MCP1:BANK4:DLS_HE_STORAGE",
+                "2": null,
+                "3": null,
+                "4": null,
+                "5": null
+            }
+        },
+        {
+            "object_id": 185,
+            "logging_period": 60,
+            "measurements": {
+                "1": null,
+                "2": null,
+                "3": null,
+                "4": null,
+                "5": "MCP:LIQUID_HE_INVENTORY"
+            }
+        }
+    ]
+}
+```
+
+The number of PVs and their position (measurement no.) can vary depending on the object's class in the HLM database. 
+
+Note: In the HLM database, each object has a type, each type has a class, and each class has a function (e.g. `HeliumVessel default` and `NitrogenVessel default` are types of class `Vessel`, which is of function `storage`). The service & manager mostly only care about the class, as that is what defines what each measurement no. (from 1 to 5) means.
+
+For example, `Object ID 92` is `MCP1 DLS Main Helium` of `Type ID 6`.
+
+<img alt="gam_object_example" src="https://user-images.githubusercontent.com/69153228/103889058-afa8c580-50dd-11eb-9a57-de8bca347efc.PNG" width="720">
+
+Object `Type with ID 6` is `Pressure sensor default`, and it belongs to `Class ID 6`.
+<img alt="gam_objecttype_example" src="https://user-images.githubusercontent.com/69153228/103889063-b2a3b600-50dd-11eb-961a-9f3383b6ef2f.PNG" width="720">
+
+`Class with ID 6` is `Pressure sensor`. The important part here is the measurement types (`OC_MEASURETYPE1`, `OC_MEASURETYPE2`, ..., `OC_MEASURETYPE5`). For the class `Pressure sensor`, only one measurement no. is filled: `OC_MEASURETYPE1` = `Pressure (mbar)`. This means that objects of this class should only be assigned one PV, in measurement 1, whose value is the pressure in millibars of the object.
+
+Note: If PVs are being assigned to measurements with no type (`NULL`), they will still be added to the database but the HZB Helium Management app may not take it into consideration or display it properly.
+
+<img alt="gam_objectclass_example" src="https://user-images.githubusercontent.com/69153228/103889853-ffd45780-50de-11eb-895b-8a6e3f618781.PNG" width="720">
+
+
+
+<br />
 
 **Note**: The PV Import service does not require the service manager - it can be set-up manually by directly editing the files and WinReg, adding the objects and run via terminal commands. The service's only dependencies are its `settings.ini`, `pv_config.json` and the He DB user & pass as service parameters in the Windows Registry.
 
