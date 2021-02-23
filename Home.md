@@ -145,7 +145,7 @@ The PV Import service does not require the service manager - it can be set-up ma
 
 
 # Service Manager
-Although the PV Import service can be managed manually (see above), the HLM Service Manager offers a GUI that makes it easier to set-up, configure, validate and run the service. It can also be used to create new objects to add configurations to, and handle any [SLD requirements](https://github.com/SampleEnvironment/He-Management/wiki#software-level-devicesilm-modules).
+Although the PV Import service can be managed manually (see above), the HLM Service Manager offers a GUI that makes it easier to set-up, configure, validate and run the service. It can also be used to create new objects to add configurations to, and handle any [SLD requirements](https://github.com/SampleEnvironment/He-Management/wiki#software-level-devicesilm-modules---sld-requirements).
 
 ### Features include:
 * Viewing the service details and current status
