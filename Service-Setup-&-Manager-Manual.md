@@ -5,7 +5,7 @@
 ### Installing the service
 - Make sure the service executable is named "HlmService.exe"
 - Run/Double click "service_setup.bat", grant admin privileges when requested
-- See the command prompt console messages and confirm the service has been installed
+- Confirm the service has been installed and is running (in Services or CMD with `sc query HlmPvImport`)
 
 ### Starting the HLM Manager
 - Please make sure to start the HLM Manager in Administrator Mode (Right Click -> Run as Administrator), otherwise 
