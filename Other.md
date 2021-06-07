@@ -1,5 +1,6 @@
 ### Manual Tests
-[hlm_manual_system_tests_v1.0.0.xlsx](https://github.com/ISISNeutronMuon/HLM_PV_Import/files/6075294/hlm_manual_system_tests_v1.0.0.xlsx)
+[hlm_manual_system_tests_v1.0.0.xlsx](https://github.com/ISISNeutronMuon/HLM_PV_Import/files/6075294/hlm_manual_system_tests_v1.0.0.xlsx) (some tests may be outdated after the [#6013](https://github.com/ISISComputingGroup/IBEX/issues/6013) rework)
+
 
 ### Troubleshooting
 
