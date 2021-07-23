@@ -125,6 +125,7 @@ While most objects can receive measurements "directly", objects of classes **Ves
 The HLM Service Manager takes care of this by creating the module object and the relation between the module and the object itself.
 
 For example, next to object with `ID 109` (INES & TOSCA Gas Counter) is `ID 110` (SLD "INES & TOSCA Gas Counter"). 
+
 **Note**: This example is partially outdated, as Gas Counters are now using **Gas Counter Modules** instead of SLDs.
 
 <img alt="gam_db_sld_example" src="https://user-images.githubusercontent.com/69153228/103892565-b5090e80-50e3-11eb-8c94-30af888df814.png" width="720">
