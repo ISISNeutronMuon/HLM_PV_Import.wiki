@@ -118,12 +118,14 @@ Each measurement record has the ID of the object is it for, the dates when the m
 
 <br /><br />
 
-### Software Level Devices
-While most objects can receive measurements "directly", objects of classes **Vessel**, **Cryostat** and **Gas counter** require a "middle-man" object of type **Software Level Device** (ID 18) of class **Helium level module** (ID 17). This is required by the HZB HM app.
+### Object Modules
+While most objects can receive measurements "directly", objects of classes **Vessel**, **Cryostat** and **Gas counter** require a Module object which receives the measurements for them and provides each measurement type via its class. This is required by the HZB HM app.
+**Vessels** and **Cryostats** need **Software Level Devices**, while **Gas counters** need **Gas Counter Modules**.
 
-The HLM Service Manager takes care of this by creating the SLD object and the relation between the SLD object and the object itself.
+The HLM Service Manager takes care of this by creating the module object and the relation between the module and the object itself.
 
 For example, next to object with `ID 109` (INES & TOSCA Gas Counter) is `ID 110` (SLD "INES & TOSCA Gas Counter"). 
+**Note**: This example is partially outdated, as Gas Counters are now using **Gas Counter Modules** instead of SLDs.
 
 <img alt="gam_db_sld_example" src="https://user-images.githubusercontent.com/69153228/103892565-b5090e80-50e3-11eb-8c94-30af888df814.png" width="720">
 
