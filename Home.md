@@ -1,22 +1,8 @@
-1. [Overview](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#overview)
-2. [PV Import Service](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#pv-import-service)
-    1. [How PVs are added as measurements](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#how-pvs-are-added-to-the-database-as-measurements)
-    2. [Object Modules](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#object-modules)
-    3. [Dependencies](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#note)
-3. [Service Manager](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#service-manager)
-    1. [Features](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#features-include)
-    2. [Main Window](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#main-window)
-    3. [Configuring PVs](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#configuration-entry)
-    4. [Settings](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#settings)
-    5. [Manager Data](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#manager-data)
-
-## Overview
+# PV Import Service
 The purpose of the service is to enable efficient monitoring of Helium consumption by populating the [HLM Database](https://github.com/SampleEnvironment/He-Management/wiki#helium-level-monitoring-database) with new object [measurements](https://github.com/SampleEnvironment/He-Management/wiki#measurements) using the PV data provided by the [Helium Recovery PLC](https://github.com/ISISComputingGroup/ibex_developers_manual/wiki/Helium-Recovery-PLC).
 This repository contains both the HLM PV Import Service and its Service Manager.
 
-<br />
 
-# PV Import Service
 The service uses [caproto](https://nsls-ii.github.io/caproto/) for Channel Access ("EPICS") to read and store the data of specified PVs, whose values are then [added as measurements](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#how-pvs-are-added-to-the-database-as-measurements) for objects to the HLM Database.
 ### The service primarily consists of:
 1. **User Config** (PV configuration) - reads & validates the Record/Meas. PVs user config., stores & prepares records & PV names list
