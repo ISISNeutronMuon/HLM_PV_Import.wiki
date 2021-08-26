@@ -4,30 +4,36 @@ This repository contains both the HLM PV Import Service and its Service Manager.
 
 
 The service uses [caproto](https://nsls-ii.github.io/caproto/) for Channel Access ("EPICS") to read and store the data of specified PVs, whose values are then [added as measurements](https://github.com/ISISNeutronMuon/HLM_PV_Import/wiki#how-pvs-are-added-to-the-database-as-measurements) for objects to the HLM Database.
+
 ### The service primarily consists of:
-1. **User Config** (PV configuration) - reads & validates the Record/Meas. PVs user config., stores & prepares records & PV names list
-2. **PV Monitors** (Channel Access) - sets up the PV monitors, handles PV data, updates, stale PV checks etc.
-3. **PV Import** (Main Loop) - adds measurements to the HLM DB, initializes tasks & handles update intervals and more
+1. [**User Config**](https://github.com/ISISNeutronMuon/HLM_PV_Import/blob/master/HLM_PV_Import/user_config.py) (Object/PV configuration) - reads and validates the object measurement/PV values configuration file
+2. [**CA Wrapper**](https://github.com/ISISNeutronMuon/HLM_PV_Import/blob/master/HLM_PV_Import/ca_wrapper.py) (Channel Access) - fetches and prepares PV data via PV monitors, handles data, updates, stale value checks etc.
+3. [**PV Import**](https://github.com/ISISNeutronMuon/HLM_PV_Import/blob/master/HLM_PV_Import/pv_import.py) (Main Loop) - manages updating the DB with measurements containing the PV values using the Object/PV user config and PV values provided by the monitors; initializes tasks, handles update intervals, insertion of non-PLC PVs (e.g. Mercury Cryostat) and more.
+
+
+A general idea of how the service works:
 
 <img alt="Service Diagram" src="https://user-images.githubusercontent.com/69153228/103554036-35dac700-4ea6-11eb-9642-8146c012a357.PNG" width="720">
 
 
-On service start, the settings EPICS CA Address List will be set, and an UserConfig object will be created. 
+On service start, the EPICS CA Address from settings will be set, and a UserConfig object will be created. 
 After validating the provided configuration, it will fetch the entries (object IDs, measurement PVs, logging periods) and store them as attributes.
-The PV measurements list from the UserConfig is then used to create the PV Monitors object. The monitors object will prepare [caproto's threading client](https://nsls-ii.github.io/caproto/threading-client.html) Context. Monitors will be set-up for each PV name, and a dictionary containing the latest PV values will be regularly updated by the callback functions that were added to each subscription, alongside the time of each update (for checking stale PVs).
 
-Lastly, a PV Import object will be created with references to the UserConfig and PV Monitors object. This is the main loop, which will be responsible for preparing the addition of new measurement: initialize tasks, handle update intervals, run stale PV checks, handle missing PV data, etc. If the PVs of a measurement meet the criteria, PV Import will call DBUtils to add it.
+The PV measurements list from the UserConfig, and the configurations for external PVs, are then used to create the PV Monitors object. The monitors object will prepare the [caproto threading client](https://nsls-ii.github.io/caproto/threading-client.html) Context. Monitors will be set-up for each PV name, and a dictionary containing the latest PV values will be regularly updated by the callback functions that were added to each subscription, alongside the time of each update (for checking stale PVs).
+
+Lastly, a PV Import object will be created with references to the UserConfig and PV Monitors object. This is the main loop, which will be responsible for preparing the addition of new measurements: initializing tasks, handling update intervals, running stale PV checks, handling missing PV data, etc. If a measurement and its PV data meet the criteria, they will be inserted into the database.
 
 ### The supporting modules are:
-* **DB Functions** - functions for working with the HLM DB (e.g. add measurement, add relation, check for object Software Level Device).
-* **Utilities** - Various utility functions (e.g. get full PV name, get PV name without prefix/domain).
-* **Logger** - Custom logging for DB insertions, errors, stale PV warnings and more.
-* **Settings** - Service settings, paths, table/key names and other constants, all in one place.
+* **DB Functions** - HLM databases utility functions (add measurement, add relation, check for object modules etc.)
+* **Utilities** - Miscellaneous utility functions (e.g. convert ints to string, dehex/decompress PV values)
+* **Logger** - Contains the loggers and their configurations for the service
+* **Settings** - Service settings, paths, table/key names and other constants, all in one place
+* **External PVs** - Contains configurations of PVs that are not part of the Helium Recovery PLC, such as the Mercury Cryostat PVs
 
-<br /><br />
+<br />
 
 ## How PVs are added to the database as measurements
-Firstly, in the `pv_config.json` file, in each entry up to 5 PVs assigned to an object. For example:
+In `pv_config.json`, each entry has up to 5 PV names assigned to an object ID, and the update interval:
 ```
 {
     "records": [
@@ -67,6 +73,7 @@ Firstly, in the `pv_config.json` file, in each entry up to 5 PVs assigned to an 
     ]
 }
 ```
+
 
 The number of PVs and their position (measurement no.) can vary depending on the object's class in the HLM database. 
 
